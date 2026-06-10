@@ -1,0 +1,18 @@
+services:
+  account-service:
+    build:
+      context: .
+      dockerfile: account-service/Dockerfile
+    ports:
+      - "8081:8081"
+
+  event-gateway:
+    build:
+      context: .
+      dockerfile: event-gateway/Dockerfile
+    environment:
+      ACCOUNT_SERVICE_BASE_URL: http://account-service:8081
+    depends_on:
+      - account-service
+    ports:
+      - "8080:8080"
